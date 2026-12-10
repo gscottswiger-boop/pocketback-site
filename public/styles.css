@@ -117,3 +117,13 @@ footer a { color: var(--ink-soft); margin-left: 18px; }
 @media (max-width: 480px) {
   .waitlist { flex-direction: column; }
 }
+
+/* Something broke */
+.broke { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 48px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.broke h2 { font-size: 36px; }
+.broke p { color: var(--ink-soft); margin: 0; }
+.broke-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.broke-list li { background: var(--paper); border-radius: 14px; padding: 14px 18px; }
+.broke-list b { display: block; }
+.broke-list span { font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 860px) { .broke { grid-template-columns: 1fr; padding: 32px 24px; } }

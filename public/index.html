@@ -27,8 +27,8 @@
     <header class="hero">
       <div>
         <span class="eyebrow">Coming soon to iPhone and Android</span>
-        <h1>Get back the money <em>you're owed.</em></h1>
-        <p class="lead">Refunds you never chased. Travel credits about to expire. Price drops, settlements and card perks you're already paying for. Pocketback finds them in your receipts and helps you claim them in one tap.</p>
+        <h1 data-headline>Get back the money <em>you're owed.</em></h1>
+        <p class="lead" data-lead>Refunds you never chased. Travel credits about to expire. Price drops, settlements and card perks you're already paying for. Pocketback finds them in your receipts and helps you claim them in one tap.</p>
         <form class="waitlist" data-waitlist>
           <input type="email" name="email" placeholder="you@email.com" required autocomplete="email" aria-label="Email address">
           <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -83,6 +83,24 @@
 
   <section>
     <div class="wrap">
+      <div class="broke">
+        <div>
+          <span class="eyebrow">When something breaks</span>
+          <h2>Already know what covers it.</h2>
+          <p>Your laptop dies in month 14. Is it the manufacturer warranty, your card's extended warranty, or the protection plan you forgot you bought? Pocketback already knows, because it has the receipt. Tap Report a problem and get a ready-to-file claim with the paperwork attached.</p>
+        </div>
+        <ul class="broke-list">
+          <li><b>Manufacturer warranties</b><span>Tracked from the day you buy</span></li>
+          <li><b>Card extended warranty</b><span>Many cards add a year or more</span></li>
+          <li><b>Card purchase protection</b><span>Damage or theft soon after purchase</span></li>
+          <li><b>Shipping damage</b><span>Claims with the order details filled in</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <div class="trust">
         <div>
           <h2>Built to be trusted with your inbox.</h2>
@@ -120,12 +138,37 @@
   </footer>
 
   <script>
+    // Headline A/B test. ?v=a or ?v=b forces a variant.
+    var VARIANTS = {
+      a: {
+        headline: 'Get back the money <em>you\'re owed.</em>',
+        lead: "Refunds you never chased. Travel credits about to expire. Price drops, settlements and card perks you're already paying for. Pocketback finds them in your receipts and helps you claim them in one tap."
+      },
+      b: {
+        headline: 'Know exactly what to do <em>when something breaks.</em>',
+        lead: "Pocketback keeps every receipt and knows what covers it: the warranty, your card's extended coverage, the protection plan you forgot. When something breaks, you get a ready-to-file claim in one tap. And it catches refunds and credits along the way."
+      }
+    };
+    var variant = (new URLSearchParams(location.search).get('v') || '').toLowerCase();
+    if (!VARIANTS[variant]) {
+      try { variant = localStorage.getItem('pb_variant'); } catch (e) { variant = null; }
+      if (!VARIANTS[variant]) variant = Math.random() < 0.5 ? 'a' : 'b';
+    }
+    try { localStorage.setItem('pb_variant', variant); } catch (e) {}
+    document.querySelector('[data-headline]').innerHTML = VARIANTS[variant].headline;
+    document.querySelector('[data-lead]').textContent = VARIANTS[variant].lead;
+    var counted = false;
+    try { counted = sessionStorage.getItem('pb_viewed') === '1'; sessionStorage.setItem('pb_viewed', '1'); } catch (e) {}
+    if (!counted && navigator.sendBeacon) {
+      navigator.sendBeacon('/api/view', new Blob([JSON.stringify({ variant: variant })], { type: 'application/json' }));
+    }
+
     document.querySelectorAll('[data-waitlist]').forEach(function (form) {
       var msg = form.nextElementSibling;
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         var btn = form.querySelector('button');
-        var data = { email: form.email.value.trim(), company: form.company.value };
+        var data = { email: form.email.value.trim(), company: form.company.value, variant: variant };
         btn.disabled = true;
         msg.className = 'form-msg';
         msg.textContent = 'Adding you…';

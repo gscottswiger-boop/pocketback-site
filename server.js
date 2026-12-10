@@ -37,8 +37,9 @@ async function resend(pathname, body) {
   return res.json();
 }
 
-async function addToWaitlist(email) {
+async function addToWaitlist(email, variant) {
   console.log(`[waitlist] ${new Date().toISOString()} ${email}`);
+  console.log(`[ab] signup ${variant}`);
   if (!process.env.RESEND_API_KEY) return;
 
   const contact = { email, unsubscribed: false };
@@ -51,8 +52,8 @@ async function addToWaitlist(email) {
       await resend('/emails', {
         from: process.env.FROM_EMAIL,
         to: process.env.NOTIFY_EMAIL,
-        subject: `New Pocketback signup: ${email}`,
-        text: `${email} joined the Pocketback waitlist.`
+        subject: `New Pocketback signup (headline ${variant.toUpperCase()}): ${email}`,
+        text: `${email} joined the Pocketback waitlist after seeing headline ${variant.toUpperCase()}.`
       });
     } catch (e) { console.error('[waitlist] notify failed:', e.message); }
   }
@@ -76,17 +77,31 @@ const server = http.createServer((req, res) => {
     req.on('data', chunk => { raw += chunk; if (raw.length > 2000) req.destroy(); });
     req.on('end', async () => {
       try {
-        const { email = '', company = '' } = JSON.parse(raw || '{}');
+        const { email = '', company = '', variant: v = '' } = JSON.parse(raw || '{}');
+        const variant = ['a', 'b'].includes(v) ? v : 'unknown';
         if (company) return send(res, 200, '{"ok":true}'); // honeypot: bots fill hidden field
         const clean = String(email).trim().toLowerCase();
         if (!EMAIL_RE.test(clean) || clean.length > 254) return send(res, 400, '{"error":"invalid email"}');
         const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
         if (limited(ip)) return send(res, 429, '{"error":"too many requests"}');
-        await addToWaitlist(clean);
+        await addToWaitlist(clean, variant);
         send(res, 200, '{"ok":true}');
       } catch {
         send(res, 400, '{"error":"bad request"}');
       }
+    });
+    return;
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/view') {
+    let raw = '';
+    req.on('data', chunk => { raw += chunk; if (raw.length > 200) req.destroy(); });
+    req.on('end', () => {
+      try {
+        const { variant: v = '' } = JSON.parse(raw || '{}');
+        if (['a', 'b'].includes(v)) console.log(`[ab] view ${v}`);
+      } catch {}
+      send(res, 204, '');
     });
     return;
   }
