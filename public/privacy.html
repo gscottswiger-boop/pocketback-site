@@ -22,12 +22,13 @@
 
     <p>Pocketback is operated by AI Business Solutions LLC ("Pocketback," "we," "us"). This policy explains what information the Pocketback iPhone app and the website at pocketback.app (together, the "Service") collect, how it is used, and the choices you have.</p>
 
-    <div class="callout"><strong>The short version:</strong> Pocketback reads your Gmail on your phone, not on our servers, and keeps the purchases it finds on your phone. Receipt photos you choose to scan are sent to our server only long enough to read them, and are not stored. We never sell your data, never use it for advertising, and never use it to train AI models.</div>
+    <div class="callout"><strong>The short version:</strong> Pocketback reads your Gmail on your phone, not on our servers, and keeps the purchases it finds on your phone. Receipt photos you choose to scan are sent to our server only long enough to read them, and are not stored. Receipt emails you choose to forward to your Pocketback address are read on our server; we keep only the purchase details from them, and only until your phone collects them. We never sell your data, never use it for advertising, and never use it to train AI models.</div>
 
     <h2>1. Information the app uses</h2>
     <p><strong>Gmail, if you connect it.</strong> When you sign in with Google, you give Pocketback read-only access to your Gmail (the <code>gmail.readonly</code> permission). The app searches your mailbox for emails that look like receipts, order confirmations, shipping notices, renewals, credits and refunds, and reads those messages directly on your phone. From them it pulls out purchase details such as the store, items, price, date, order number, the last four digits of the card used, and any return, warranty or renewal dates. Those details are saved only on your phone. Your Gmail messages, and the details taken from them, are not sent to Pocketback's servers. The app cannot send, delete, or change your email.</p>
     <p><strong>Your Google account.</strong> Google Sign-In gives the app your name, email address and profile picture, and an access token that lets the app read Gmail. These stay on your phone, managed by Google's sign-in software.</p>
     <p><strong>Receipt photos, if you scan one.</strong> When you take or choose a photo of a paper receipt, the app sends that one photo to our receipt reader (hosted by Render). The reader passes it to Anthropic's Claude AI to read the store, date, total, items, card type and last four digits, and return policy, and sends those details back to your phone. We do not store the photo or the details on our servers. The app uses your camera or photo library only when you choose to scan a receipt.</p>
+    <p><strong>Receipt emails you forward.</strong> The app can give you a private Pocketback email address. It is a random address tied only to the app on your phone, not to your name or any account. When you forward an email to it (one at a time, or with a forwarding rule you set up in your email account), our email provider, Resend, receives it, and our server reads it to find the purchase details listed above. If our rules can't read an email, the server sends its text to Anthropic's Claude AI to read it. Our server stores only those purchase details, not the email, until your phone collects them, and then deletes them. Details your phone never collects are deleted after 30 days. Forwarded emails are separate from Gmail access: only the emails you choose to forward reach us, and nothing is read from your mailbox. If you set up a Gmail forwarding rule, Gmail's confirmation code is passed to your phone so you can finish the setup.</p>
     <p><strong>Purchases you add by hand, and your progress.</strong> Purchases you type in, items you mark done, and claims you track are saved only on your phone.</p>
     <p><strong>Reminders.</strong> If you turn on reminders, the app schedules them on your phone. No reminder data is sent to us.</p>
     <p><strong>Crash and usage data.</strong> The app does not include advertising, analytics or tracking software. If you have chosen to share analytics with app developers in your iPhone's settings, or you use a TestFlight beta, Apple may give us anonymous crash reports and app usage statistics.</p>
@@ -38,11 +39,11 @@
     <h2>3. How we use information</h2>
     <ul>
       <li>To show you your purchases and the refunds, credits, price adjustments, return windows, warranties and renewals connected to them.</li>
-      <li>To read the receipt photos you choose to scan.</li>
+      <li>To read the receipt photos you choose to scan and the receipt emails you choose to forward.</li>
       <li>To send the reminders you turn on, and, if you joined the waitlist, emails about Pocketback.</li>
       <li>To keep the Service working and secure.</li>
     </ul>
-    <p>We do not sell your personal information. We do not use it for advertising, and we do not use your Gmail data or receipt photos to train AI or machine learning models.</p>
+    <p>We do not sell your personal information. We do not use it for advertising, and we do not use your Gmail data, receipt photos or forwarded emails to train AI or machine learning models.</p>
 
     <h2>4. Google user data</h2>
     <p>Pocketback's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. In particular:</p>
@@ -57,19 +58,19 @@
 
     <h2>5. Who we share information with</h2>
     <ul>
-      <li><strong>Service providers</strong> that help run Pocketback: Render (hosting for our receipt reader and website), Anthropic (reads receipt photos; under its commercial terms it does not train its models on this data and keeps it only for a limited time for safety and abuse monitoring), and Resend (waitlist email). They may use the data only to provide their service to us.</li>
+      <li><strong>Service providers</strong> that help run Pocketback: Render (hosting for our receipt reader and website), Anthropic (reads receipt photos and forwarded emails our rules can't read; under its commercial terms it does not train its models on this data and keeps it only for a limited time for safety and abuse monitoring), and Resend (receives the emails you forward to your Pocketback address, and handles waitlist email; it keeps received emails for a limited time under its own retention policy). They may use the data only to provide their service to us.</li>
       <li><strong>Legal and safety</strong> reasons, when required by law or to protect the rights and safety of people.</li>
       <li><strong>Business transfers</strong>, such as a merger or acquisition, with notice to you.</li>
     </ul>
     <p>Links in the app that take you to a store, card issuer or claim site open that company's website. What you share there is covered by their privacy policy.</p>
 
     <h2>6. Security and how long we keep data</h2>
-    <p>Data sent between the app, Google and our receipt reader is encrypted in transit. Because your Gmail data and purchases are kept on your phone, they stay until you tap Disconnect Gmail or delete the app. Receipt photos are held in memory only while they are being read. Waitlist emails are kept until you unsubscribe or ask us to delete them. Server logs are kept for a limited time by our hosting provider.</p>
+    <p>Data sent between the app, Google and our receipt reader is encrypted in transit. Because your Gmail data and purchases are kept on your phone, they stay until you tap Disconnect Gmail or delete the app. Receipt photos are held in memory only while they are being read. Purchase details from forwarded emails are kept on our server only until your phone collects them, and never more than 30 days. Waitlist emails are kept until you unsubscribe or ask us to delete them. Server logs are kept for a limited time by our hosting provider.</p>
 
     <h2>7. Your choices</h2>
     <ul>
       <li><strong>Stop Gmail access:</strong> tap Disconnect Gmail on the Purchases screen, or remove Pocketback at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-      <li><strong>Delete your data:</strong> Disconnect Gmail clears the purchases found in that Gmail account from your phone, and deleting the app removes everything it stored. Pocketback does not create an account for you on our servers, so there is nothing else to delete. To remove your waitlist email or ask any question about your data, email <a href="mailto:privacy@pocketback.app">privacy@pocketback.app</a>.</li>
+      <li><strong>Delete your data:</strong> Disconnect Gmail clears the purchases found in that Gmail account from your phone, and deleting the app removes everything it stored. Pocketback does not create an account for you on our servers. If you use a forwarding address, tap Get a new address in Settings to stop the old one and delete anything still waiting on our server, or email us and we will delete it. To remove your waitlist email or ask any question about your data, email <a href="mailto:privacy@pocketback.app">privacy@pocketback.app</a>.</li>
       <li><strong>Camera, photos and notifications:</strong> turn these on or off at any time in your iPhone's Settings.</li>
       <li>Depending on where you live (for example, California), you may have additional rights, such as to know, correct or delete personal information. Email us to use them. We will not treat you differently for doing so.</li>
     </ul>
