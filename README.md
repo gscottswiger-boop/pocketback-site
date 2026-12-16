@@ -31,4 +31,5 @@ Without `RESEND_API_KEY`, signups are only written to the Render logs.
 
 - Set up `hello@pocketback.app` and `privacy@pocketback.app` mailboxes or forwarding.
 - Have a lawyer review the privacy policy and terms.
+- Keep /privacy in step with the app: it promises Gmail data never leaves the phone. If that changes (for example, sending email text to an AI model), update the policy and Google's verification first.
 - For Google verification: add `https://pocketback.app/privacy` as the privacy policy URL and `https://pocketback.app` as the homepage in the OAuth consent screen, and verify the domain in Google Search Console.
