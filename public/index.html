@@ -25,21 +25,16 @@
         <span class="logo-mark"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="21" r="11" fill="#e9b949"/><path d="M12 26h40v12c0 7.8-9 13.4-20 17C21 51.4 12 45.8 12 38z" fill="#fff"/></svg></span>
         Pocketback
       </a>
-      <a class="cta-link" href="#join">Join the waitlist →</a>
+      <a class="cta-link" href="https://apps.apple.com/app/id6846879469">Get the iPhone app →</a>
     </nav>
 
     <header class="hero">
       <div>
-        <span class="eyebrow">Coming soon to iPhone and Android</span>
+        <span class="eyebrow">Now on iPhone</span>
         <h1 data-headline>Get back the money <em>you're owed.</em></h1>
         <p class="lead" data-lead>Refunds you never chased. Travel credits about to expire. Price drops, settlements and card perks you're already paying for. Pocketback finds them in your receipts and helps you claim them in one tap.</p>
-        <form class="waitlist" data-waitlist>
-          <input type="email" name="email" placeholder="you@email.com" required autocomplete="email" aria-label="Email address">
-          <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Get early access</button>
-        </form>
-        <div class="form-msg" role="status" aria-live="polite"></div>
-        <p class="form-note">No spam. One email when your invite is ready.</p>
+        <a class="btn btn-store" href="https://apps.apple.com/app/id6846879469">Download on the App Store</a>
+        <p class="form-note">Free. No account needed. iPhone only for now.</p>
       </div>
 
       <div class="phone" aria-hidden="true">
@@ -123,12 +118,14 @@
 
   <section class="final" id="join">
     <div class="wrap">
-      <h2 class="section-title">Be first in line.</h2>
-      <p class="section-lead">We're inviting people in small batches. Join now to get in early.</p>
+      <h2 class="section-title">Start getting your money back.</h2>
+      <p class="section-lead">Pocketback is free on the App Store.</p>
+      <a class="btn btn-store" href="https://apps.apple.com/app/id6846879469">Download on the App Store</a>
+      <p class="form-note android-note">On Android? Leave your email and we'll tell you when it's ready.</p>
       <form class="waitlist" data-waitlist>
         <input type="email" name="email" placeholder="you@email.com" required autocomplete="email" aria-label="Email address">
         <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">Join the waitlist</button>
+        <button class="btn" type="submit">Notify me</button>
       </form>
       <div class="form-msg" role="status" aria-live="polite"></div>
     </div>
@@ -184,7 +181,7 @@
           });
           if (!res.ok) throw new Error();
           msg.className = 'form-msg ok';
-          msg.textContent = "You're on the list. We'll email you when your invite is ready.";
+          msg.textContent = "Thanks! We'll email you when Pocketback is on Android.";
           form.reset();
         } catch (err) {
           msg.className = 'form-msg err';

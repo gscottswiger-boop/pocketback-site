@@ -51,6 +51,8 @@ a { color: var(--green); }
   background: var(--green); color: #fff; cursor: pointer; white-space: nowrap;
 }
 .btn:hover { background: var(--green-deep); }
+.btn-store { display: inline-block; text-decoration: none; }
+.final .android-note { margin: 28px 0 12px; }
 .btn:disabled { opacity: .6; cursor: default; }
 .form-note { font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
 .form-msg { font-size: 15px; font-weight: 600; margin-top: 10px; min-height: 1.4em; }
